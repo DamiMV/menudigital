@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Burger Station | Menu</title>
+    <meta property="og:title" content="Burger Station | Menu">
+    <meta property="og:description" content="">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <h1>BURGER <span class="highlight">STATION</span></h1>
+        <div id="status-box">
+            <span id="circle"></span>
+            <span id="text">Cargando...</span>
+        </div>
+    </header>
+    <script>
+        (function() {
+            function actualizarEstado() {
+                const circulo = document.getElementById('circle');
+                const texto = document.getElementById('text');
+        
+                if (!circulo || !texto) return;
+        
+                const ahora = new Date();
+                const hora = ahora.getHours();
+                
+                // --- PRUEBA DE FUNCIONAMIENTO ---
+                // Como son las 00:15, vamos a decir que abra a las 00 y cierre a las 23
+                // Esto DEBE ponerlo en verde sí o sí.
+                const horaApertura = 0; 
+                const horaCierre = 23;
+        
+                if (hora >= horaApertura && hora < horaCierre) {
+                    circulo.style.backgroundColor = '#25D366';
+                    circulo.style.boxShadow = '0 0 8px #25D366';
+                    texto.style.color = '#25D366';
+                    texto.innerText = 'Abierto Ahora';
+                } else {
+                    circulo.style.backgroundColor = '#ff4444';
+                    circulo.style.boxShadow = '0 0 8px #ff4444';
+                    texto.style.color = '#ff4444';
+                    texto.innerText = 'Cerrado - Abre 19:00';
+                }
+            }
+        
+            // Ejecutar inmediatamente
+            actualizarEstado();
+        })();
+        </script>
+
+    <nav id="categories">
+        <button class="cat-btn active" data-target="entradas">Entradas</button>
+        <button class="cat-btn" data-target="hamburguesas">Hamburguesas</button>
+        <button class="cat-btn" data-target="bebidas">Bebidas sin alcohol</button>
+        <button class="cat-btn" data-target="alcohol">Bebidas con alcohol</button>
+        <button class="cat-btn" data-target="postres">Postres</button>
+    </nav>
+    <div class="fire-particles"></div>
+
+    <main id="menu-content">
+        <section id="entradas" class="menu-section active">
+            <h2 class="section-title">Para Empezar</h2>
+            <div class="menu-grid">
+                <article class="menu-item">
+                    <img src="img/papas.webp" alt="Papas Fritas" class="item-img">
+                    <div class="item-info">
+                        <h3 class="item-name">Papas Fritas Clásicas</h3>
+                        <p class="item-desc">Doble cocción, súper crocantes.</p>
+                        <span class="item-price">$3.500</span>
+                    </div>
+                </article>
+                <article class="menu-item">
+                    <img src="img/papas-con-chedar.webp" alt="Papas Cheddar" class="item-img">
+                    <div class="item-info">
+                        <h3 class="item-name">Papas con Cheddar</h3>
+                        <p class="item-desc">Bañadas en cheddar fundido y lluvia de panceta.</p>
+                        <span class="item-price">$4.800</span>
+                    </div>
+                </article>
+                <article class="menu-item">
+                    <img src="img/tequeños.webp" alt="Tequeños" class="item-img">
+                    <div class="item-info">
+                        <h3 class="item-name">Tequeños (6u)</h3>
+                        <p class="item-desc">Deditos de queso con dip de palta.</p>
+                        <span class="item-price">$4.200</span>
+                    </div>
+                </article>
+                <article class="menu-item">
+                    <img src="img/nachos.webp" alt="Nachos" class="item-img">
+                    <div class="item-info">
+                        <h3 class="item-name">Nachos Station</h3>
+                        <p class="item-desc">Con guacamole, carne picante y crema agria.</p>
+                        <span class="item-price">$5.100</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="hamburguesas" class="menu-section">
+            <h2 class="section-title">Burgers 100% Vacuno</h2>
+            <div class="menu-grid">
+                <article class="menu-item">
+                    <img src="img/the-big-boss.webp" alt="Hamburguesa Boss" class="item-img">
+                    <div class="item-info">
+                        <h3 class="item-name">The Big Boss</h3>
+                        <p class="item-desc">Doble medallón de 120g, cheddar, bacon y salsa secreta.</p>
+                        <span class="item-price">$8.500</span>
+                    </div>
+                </article>
+                <article class="menu-item">
+                    <img src="img/hamb cebolla.webp" alt="Hamburguesa Onion" class="item-img">
+                    <div class="item-info">
+                        <h3 class="item-name">Oklahoma Onion</h3>
+                        <p class="item-desc">Smash burger con cebolla caramelizada y mucho queso.</p>
+                        <span class="item-price">$7.900</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="bebidas" class="menu-section">
+            <h2 class="section-title">Bebidas sin Alcohol</h2>
+            <div class="menu-grid">
+                <article class="menu-item">
+                    <img src="img/coca.webp" alt="Gaseosas" class="item-img">
+                    <div class="item-info">
+                        <h3 class="item-name">Gaseosas (500ml)</h3>
+                        <p class="item-desc">Línea Coca-Cola, Sprite o Fanta.</p>
+                        <span class="item-price">$1.500</span>
+                    </div>
+                </article>
+                <article class="menu-item">
+                    <img src="img/limonada.webp" alt="Limonada" class="item-img">
+                    <div class="item-info">
+                        <h3 class="item-name">Limonada Casera</h3>
+                        <p class="item-desc">Con menta, jengibre y mucho hielo.</p>
+                        <span class="item-price">$1.800</span>
+                    </div>
+                </article>
+                <article class="menu-item">
+                    <img src="img/agua.webp" alt="Agua" class="item-img">
+                    <div class="item-info">
+                        <h3 class="item-name">Agua Mineral</h3>
+                        <p class="item-desc">Con o sin gas.</p>
+                        <span class="item-price">$1.300</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="alcohol" class="menu-section">
+            <h2 class="section-title">Bebidas Con Alcohol</h2>
+            <div class="menu-grid">
+                <article class="menu-item">
+                    <img src="img/cerveza.webp" alt="Cerveza" class="item-img">
+                    <div class="item-info">
+                        <h3 class="item-name">Cerveza Artesanal IPA</h3>
+                        <p class="item-desc">Pinta fría, lúpulo intenso y amargor balanceado.</p>
+                        <span class="item-price">$3.200</span>
+                    </div>
+                </article>
+                <article class="menu-item">
+                    <img src="img/fernet.webp" alt="Fernet" class="item-img">
+                    <div class="item-info">
+                        <h3 class="item-name">Fernet con Coca</h3>
+                        <p class="item-desc">El clásico de la casa en vaso de acero de 1L.</p>
+                        <span class="item-price">$3.800</span>
+                    </div>
+                </article>
+                <article class="menu-item">
+                    <img src="img/gin.webp" alt="Gin Tonic" class="item-img">
+                    <div class="item-info">
+                        <h3 class="item-name">Gin Tonic</h3>
+                        <p class="item-desc">Gin nacional premium, tónica y rodaja de pepino.</p>
+                        <span class="item-price">$3.500</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="postres" class="menu-section">
+            <h2 class="section-title">Postres</h2>
+            <div class="menu-grid">
+                <article class="menu-item">
+                    <img src="img/chocotorta.webp" alt="Chocotorta" class="item-img">
+                    <div class="item-info">
+                        <h3 class="item-name">Chocotorta</h3>
+                        <p class="item-desc">Clásica argentina en frasco individual.</p>
+                        <span class="item-price">$2.900</span>
+                    </div>
+                </article>
+                <article class="menu-item">
+                    <img src="img/brownie.webp" alt="Brownie" class="item-img">
+                    <div class="item-info">
+                        <h3 class="item-name">Brownie con Helado</h3>
+                        <p class="item-desc">Tibio, con bocha de helado de crema americana.</p>
+                        <span class="item-price">$2.700</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+    <section class="social-links">
+        <p class="follow-text">¡Seguinos y compartí tu experiencia!</p>
+        <div class="social-grid">
+            <a href="https://www.instagram.com/koda.desarrollo/" target="_blank" class="social-card instagram">
+                <i class="fa-brands fa-instagram social-icon"></i>
+                <span class="social-name">Instagram</span>
+            </a>
+            </a>
+            <a href="https://facebook.com/tu_usuario" target="_blank" class="social-card facebook">
+                <i class="fa-brands fa-facebook-f social-icon"></i>
+                <span class="social-name">Facebook</span>
+            </a>
+        </div>
+    </section>
+    <a href="https://wa.me/tu_numero" class="whatsapp-float" target="_blank">
+        <i class="fa-brands fa-whatsapp my-float"></i>
+    </a>
+    <footer>
+        <p>BurgerStation © 2023 - menu desarrollado por <a href="https://www.instagram.com/koda.desarrollo/"> KODA.Desarrollo</a> </p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
